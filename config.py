@@ -1,0 +1,1 @@
+SEUIL_DEFAUT = 5
