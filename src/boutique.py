@@ -26,7 +26,7 @@ class Boutique:
         sel, empreinte = self.utilisateurs[login]
         return hmac.compare_digest(empreinte, hacher(mot_de_passe, sel))
 
-    # US2 - produits
+     # US2 - produits
     def ajouter_produit(self, code, nom, prix, seuil=5):
         if code in self.produits:
             raise ErreurMetier("Code produit déjà utilisé")
@@ -57,12 +57,15 @@ class Boutique:
         """lignes : liste de (code, quantité). Retourne le total en FCFA."""
         if not lignes:
             raise ErreurMetier("Vente vide")
+        demandes = {}
         for code, quantite in lignes:
             self._verifier_quantite(quantite)
+            demandes[code] = demandes.get(code, 0) + quantite
+        for code, quantite in demandes.items():
             if quantite > self._produit(code)["stock"]:
                 raise ErreurMetier("Stock insuffisant")
         total = 0
-        for code, quantite in lignes:
+        for code, quantite in demandes.items():
             produit = self.produits[code]
             produit["stock"] -= quantite
             total += produit["prix"] * quantite
