@@ -25,6 +25,9 @@ class TestBoutique(unittest.TestCase):
             self.b.vendre([("RIZ", 11)])
         self.assertEqual(self.b.produits["RIZ"]["stock"], 10)
 
-
+    def test_vente_lignes_repetees(self):
+        with self.assertRaises(ErreurMetier):
+            self.b.vendre([("RIZ", 6), ("RIZ", 6)])
+        self.assertEqual(self.b.produits["RIZ"]["stock"], 10)
 if __name__ == "__main__":
     unittest.main()
